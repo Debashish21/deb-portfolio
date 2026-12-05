@@ -26,7 +26,7 @@ const marker = Permanent_Marker({
   weight: ["400"],
 });
 
-const title = `${site.name} — ${site.role} Portfolio | Spot it. Shape it. Ship it.`;
+const title = `${site.name} — Portfolio | Spot it. Shape it. Ship it.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

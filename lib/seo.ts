@@ -3,7 +3,7 @@
 
 import type { Project } from "@/content/types";
 
-type Site = { name: string; role: string; url: string; description: string; email: string; linkedin: string; github: string; cvHref: string };
+type Site = { name: string; url: string; description: string; email: string; linkedin: string; github: string; cvHref: string };
 
 const abs = (base: string, path: string) => new URL(path, base).toString();
 
@@ -19,12 +19,11 @@ export function jsonLd(site: Site, projects: Project[]) {
         name: site.name,
         givenName: site.name.split(" ")[0],
         familyName: site.name.split(" ").slice(1).join(" ") || undefined,
-        jobTitle: site.role,
         description: site.description,
         url: site.url,
         email: `mailto:${site.email}`,
         sameAs: [site.linkedin, site.github],
-        knowsAbout: ["Product management", "Product ownership", ...new Set(projects.flatMap((p) => p.stack))],
+        knowsAbout: ["Product management", ...new Set(projects.flatMap((p) => p.stack))],
       },
       {
         "@type": "WebSite",
@@ -37,7 +36,7 @@ export function jsonLd(site: Site, projects: Project[]) {
         "@type": "ProfilePage",
         "@id": `${site.url}/#profile`,
         url: site.url,
-        name: `${site.name} — ${site.role} Portfolio`,
+        name: `${site.name} — Portfolio`,
         mainEntity: { "@id": person },
         isPartOf: { "@id": `${site.url}/#website` },
         hasPart: projects.map((p) => ({
@@ -64,7 +63,7 @@ export function llmsText(site: Site, projects: Project[]) {
     "",
     `> ${site.description}`,
     "",
-    `${site.name} is a ${site.role}. Each project below started as an everyday annoyance and was taken from problem to shipped product, with the customer, the technology and the numbers in view.`,
+    `Each project below started as an everyday annoyance and was taken from problem to shipped product, with the customer, the technology and the numbers in view.`,
     "",
     "## Contact",
     "",

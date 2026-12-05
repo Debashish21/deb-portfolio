@@ -2,12 +2,11 @@
 
 export const site = {
   name: "Debashish Ram",
-  role: "Product Owner",
   /** Canonical address: metadata, sitemap, structured data and llms.txt all build on it. */
   url: "https://debashish-profile.vercel.app",
   /** Search snippet and share-card text. Leads with the name people search for. */
   description:
-    "Debashish Ram is a Product Owner who turns everyday annoyances into products people want, with the customer, the tech and the numbers in view. Portfolio of shipped projects and case studies.",
+    "Debashish Ram turns everyday annoyances into products people want, with the customer, the tech and the numbers in view. Portfolio of shipped projects and case studies.",
   email: "debashishram@gmail.com",
   cvHref: "/Debashish-CV.pdf",
   linkedin: "https://www.linkedin.com/in/debashish-ram/",
@@ -16,7 +15,7 @@ export const site = {
 };
 
 export const hero = {
-  eyebrow: "Product Owner",
+  eyebrow: "Debashish Ram",
   sub: "From an everyday annoyance to a product people want, with the customer, the tech and the numbers in view.",
   primary: "See what I've shipped",
   secondary: "Say hello",
